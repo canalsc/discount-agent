@@ -1,15 +1,15 @@
 //Array of Objects Representing Five Products 
 let products = [
     { 
-        name: "air jordan 1", 
-        category: "shoes", 
-        price: 200, 
+        name: "detergent", 
+        category: "household", 
+        price: 40, 
         inventory: 1000  
     }, 
     { 
-        name: "dolce gabbana light blue", 
-        category: "perfume", 
-        price: 150, 
+        name: "xbox X", 
+        category: "electronics", 
+        price: 600, 
         inventory: 1000
     }, 
     { 
@@ -25,9 +25,34 @@ let products = [
        inventory: 1000
     }, 
     { 
-        name: "pink lipstick", 
-        category: "beauty", 
-        price: 20, 
+        name: "beef jerky", 
+        category: "groceries", 
+        price: 10, 
         inventory: 1000
     },
-];
+]; 
+
+//dynamic discount based on category 
+let name = ["detergent", "xbox x", "leather jacket", "cargo pants", "beef jerky"]; 
+let category = ["electronics", "apparel", "groceries", "household", "default"];  
+
+for (let cat of category) { 
+    console.log("Reporting from: " + cat); 
+
+};
+switch (category) {
+  case "electronics":
+    console.log("20% 0ff.");
+    break;
+  case "apparel":
+    console.log("15% off.");
+    break;
+  case "groceries":
+    console.log("10% off.");
+    break; 
+  case "household":
+    console.log("10% off.");
+    break;
+  default:
+    console.log("No Discount.");
+};
