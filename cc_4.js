@@ -33,25 +33,24 @@ let products = [
 ]; 
 
 //dynamic discount based on category 
-let name = ["detergent", "xbox x", "leather jacket", "cargo pants", "beef jerky"]; 
 let category = ["electronics", "apparel", "groceries", "household", "default"];  
 
 for (let cat of category) { 
-    console.log("Reporting from: " + cat); 
+    console.log("Discount: " + cat); 
 
 };
 switch (category) {
   case "electronics":
-    console.log("20% 0ff.");
+    console.log(0.20);
     break;
   case "apparel":
-    console.log("15% off.");
+    console.log(0.15);
     break;
   case "groceries":
-    console.log("10% off.");
+    console.log(0.10);
     break; 
   case "household":
-    console.log("10% off.");
+    console.log(0.10);
     break;
   default:
     console.log("No Discount.");
