@@ -33,25 +33,36 @@ let products = [
 ]; 
 
 //dynamic discount based on category 
-let category = ["electronics", "apparel", "groceries", "household", "default"];  
 
-for (let cat of category) { 
-    console.log("Discount: " + cat); 
+for (const product of products) { 
+  console.log("Product: " + product.name); 
 
-};
-switch (category) {
+switch (product.category) {
   case "electronics":
-    console.log(0.20);
+    console.log(`Discount Price: $${product.price * 0.80}`);
     break;
   case "apparel":
-    console.log(0.15);
+    console.log(`Discount Price: $${product.price * 0.75}`);
     break;
   case "groceries":
-    console.log(0.10);
+    console.log(`Discount Price: $${product.price * 0.90}`);
     break; 
   case "household":
-    console.log(0.10);
+    console.log(`Discount Price: $${product.price * 0.90}`);
     break;
   default:
     console.log("No Discount.");
+  }
+}; 
+
+//Applying additional discount with if...else if chain 
+
+let customerType = ["student", "senior", "regular"]; 
+
+if (customerType[0]) { 
+  console.log(`Apply Additional Discount: ${products.price * 0.95}`); 
+} else if (customerType[1]) { 
+  console.log(`Apply Additional Discount: ${products.price * 0.93}`);
+} else { 
+  console.log(`No Extra Discount`);
 };
