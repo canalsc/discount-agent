@@ -88,7 +88,7 @@ const CUSTOMERS = [
 for (let i = 0; i < CUSTOMERS.length; i++) {  
   let customer = CUSTOMERS[i]; 
   let totalCost = 0; 
-  console.log(`===Processing Checkout for: ${customer.name}===`); 
+  console.log(`=== Processing Checkout for: ${customer.name} ===`); 
 
   for (let j = 0; j < customer.cart.length; j++) { 
     let itemName = customer.cart[j]; 
@@ -111,13 +111,22 @@ let singleProduct = products[0];
 let finalDiscountedPrice = singleProduct.price * (1 - discount); 
 singleProduct.price = finalDiscountedPrice.toFixed(2);
 
-console.log(`===Keys/Value Pairs With Discounted Price for Product 0===`);
+console.log ("")
+console.log(`=== Keys/Value Pairs With Discounted Price for Product 0 ===`);
 
 for (let key in singleProduct) { 
   console.log(`${key}: ${singleProduct[key]}`);
 };
 
-
+console.log ("")
+console.log("=== Final Inventory Report ===");
+products.forEach((product, index) => {
+    console.log(`Product ${index + 1}:`);
+    
+    for (let [key, value] of Object.entries(product)) {
+        console.log(` ${key}: ${value}`);
+    }
+});
 
 
 
