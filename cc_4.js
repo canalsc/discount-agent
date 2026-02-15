@@ -33,22 +33,21 @@ let products = [
 ]; 
 
 //dynamic discount based on category 
+let discount = 0; 
 
 for (const product of products) { 
-  console.log("Product: " + product.name); 
-
 switch (product.category) {
   case "electronics":
-    console.log(`Discount Price: $${product.price * 0.80}`);
+    discount = 0.2;
     break;
-  case "apparel":
-    console.log(`Discount Price: $${product.price * 0.75}`);
+  case "apparel": 
+    discount = 0.15;
     break;
-  case "groceries":
-    console.log(`Discount Price: $${product.price * 0.90}`);
+  case "groceries": 
+    discount = 0.10;
     break; 
-  case "household":
-    console.log(`Discount Price: $${product.price * 0.90}`);
+  case "household": 
+    discount = 0.10;
     break;
   default:
     console.log("No Discount.");
@@ -56,13 +55,61 @@ switch (product.category) {
 }; 
 
 //Applying additional discount with if...else if chain 
-
 let customerType = ["student", "senior", "regular"]; 
 
-if (customerType[0]) { 
-  console.log(`Apply Additional Discount: ${products.price * 0.95}`); 
-} else if (customerType[1]) { 
-  console.log(`Apply Additional Discount: ${products.price * 0.93}`);
+if (customerType === "student") { 
+  discount = discount + 0.05;
+} else if (customerType === "senior") { 
+  discount = discount + 0.07;
 } else { 
-  console.log(`No Extra Discount`);
-};
+  discount = discount + 0;
+}; 
+
+
+//Checkout process stimulation for three customers
+const CUSTOMERS = [ 
+  {
+    name: "Customer 1", 
+    customerType: "student",
+    cart: ["detergent", "beef jerky"],
+  }, 
+  { 
+    name: "Customer 2", 
+    customerType: "senior",
+    cart: ["xbox X", "leather jacket"],
+  },  
+  { 
+    name: "Customer 3", 
+    customerType: "regular",
+    cart: ["cargo pants", "leather jacket"],
+  }
+]; 
+
+for (let i = 0; i < CUSTOMERS.length; i++) {  
+  let customer = CUSTOMERS[i]; 
+  let totalCost = 0; 
+  console.log(`Processing Checkout for: ${customer.name}`); 
+
+  for (let j = 0; j < customer.cart.length; j++) { 
+    let itemName = customer.cart[j]; 
+
+    for (let k = 0; k < products.length; k++) { 
+      if (products[k].name === itemName) { 
+        let finalPrice = products[k].price * (1 - discount); 
+        totalCost += finalPrice; 
+
+        products[k].inventory--; 
+        console.log(` Purchased: ${products[k].name} | Remaining Stock: ${products[k].inventory} `); 
+      }
+    }
+  } 
+  console.log(`Total Cost: $${totalCost.toFixed(2)}`);
+}; 
+
+
+
+
+
+
+
+
